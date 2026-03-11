@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <!-- 
+    WARNING: XPath expressions in this file depend on Odoo 15 core view structure.
+    If Odoo core views change in future updates, these XPath expressions may fail.
+    
+    Maintenance checklist after Odoo updates:
+    1. Verify all XPath expressions still work
+    2. Check field names haven't changed
+    3. Test view inheritance functionality
+    4. Update XPath expressions if needed
+    -->
+
+    <!-- Extend hr.leave form view -->
+    <record id="hr_leave_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            
+    <!-- Add custom time fields -->
+            <xpath expr="//field[@name='request_date_from']" position="after">
+                <field name="use_custom_time"/>
+                <field name="custom_time_from"
+                               attrs="{'invisible': [('use_custom_time', '=', False)],
+                                      'required': [('use_custom_time', '=', True)]}"/>
+                <field name="custom_time_to"
+                               attrs="{'invisible': [('use_custom_time', '=', False)],
+                                      'required': [('use_custom_time', '=', True)]}"/>
+            </xpath>
+            
+    <!-- Add location field -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="leave_location" placeholder="e.g., Hanoi, Vietnam"/>
+            </xpath>
+            
+    <!-- Add attachments -->
+            <xpath expr="//sheet" position="inside">
+                <group string="Attachments" attrs="{'invisible': [('id', '=', False)]}">
+                    <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                </group>
+            </xpath>
+            
+    <!-- Add remaining days display -->
+            <xpath expr="//div[@name='duration_display']" position="after">
+                <field name="remaining_days_display"
+                           attrs="{'invisible': [('state', 'not in', ['draft', 'confirm'])]}"/>
+            </xpath>
+            
+    <!-- Add Adjust Leave button for HR Manager -->
+            <xpath expr="//header" position="inside">
+                <button name="action_adjust_leave" 
+                        string="Adjust Leave" 
+                        type="object"
+                        class="btn-primary"
+                        groups="hr_holidays.group_hr_holidays_manager"
+                        attrs="{'invisible': [('state', '!=', 'validate')]}"/>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- Extend hr.leave tree view -->
+    <record id="hr_leave_view_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.tree.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='duration_display']" position="after">
+                <field name="leave_location" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

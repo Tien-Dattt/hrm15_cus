@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_leave_balance_history_employee,hr.leave.balance.history employee,model_hr_leave_balance_history,base.group_user,1,0,0,0
+access_hr_leave_balance_history_officer,hr.leave.balance.history officer,model_hr_leave_balance_history,hr_holidays.group_hr_holidays_user,1,1,1,0
+access_hr_leave_balance_history_manager,hr.leave.balance.history manager,model_hr_leave_balance_history,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_hr_leave_adjust_wizard_manager,hr.leave.adjust.wizard manager,model_hr_leave_adjust_wizard,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_hr_leave_report_wizard_user,hr.leave.report.wizard user,model_hr_leave_report_wizard,base.group_user,1,1,1,1
+access_hr_leave_report_wizard_officer,hr.leave.report.wizard officer,model_hr_leave_report_wizard,hr_holidays.group_hr_holidays_user,1,1,1,1
+access_hr_leave_report,hr.leave.report,model_hr_leave_report,base.group_user,1,0,0,0
+access_hr_leave_report_manager,hr.leave.report manager,model_hr_leave_report,hr_holidays.group_hr_holidays_manager,1,0,0,0

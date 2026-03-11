@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+
+        <!-- ========================================= -->
+        <!-- SAMPLE LEAVE REQUESTS -->
+        <!-- ========================================= -->
+        
+        <!-- Approved Annual Leave -->
+        <record id="demo_leave_annual_approved" model="hr.leave">
+            <field name="name">Nghỉ phép du lịch gia đình</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_1"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=32)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=32)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">3</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Đà Lạt</field>
+        </record>
+
+        <!-- Pending Annual Leave -->
+        <record id="demo_leave_annual_pending" model="hr.leave">
+            <field name="name">Nghỉ phép về quê</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_2"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=45)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=47)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=45)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=47)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">3</field>
+            <field name="state">confirm</field>
+            <field name="leave_location">Hà Nội</field>
+        </record>
+
+        <!-- Draft Annual Leave -->
+        <record id="demo_leave_annual_draft" model="hr.leave">
+            <field name="name">Nghỉ phép nghỉ ngơi</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_3"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=60)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=61)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=60)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=61)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">2</field>
+            <field name="state">draft</field>
+            <field name="leave_location">Tại nhà</field>
+        </record>
+
+        <!-- Approved Sick Leave -->
+        <record id="demo_leave_sick_approved" model="hr.leave">
+            <field name="name">Nghỉ ốm cảm cúm</field>
+            <field name="holiday_status_id" ref="demo_leave_type_sick"/>
+            <field name="employee_id" ref="demo_employee_4"/>
+            <field name="request_date_from" eval="(DateTime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() - timedelta(days=4)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() - timedelta(days=5)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() - timedelta(days=4)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">2</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Tại nhà</field>
+        </record>
+
+        <!-- Pending Sick Leave -->
+        <record id="demo_leave_sick_pending" model="hr.leave">
+            <field name="name">Nghỉ ốm đau dạ dày</field>
+            <field name="holiday_status_id" ref="demo_leave_type_sick"/>
+            <field name="employee_id" ref="demo_employee_5"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=10)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=10)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">1</field>
+            <field name="state">confirm</field>
+            <field name="leave_location">Bệnh viện</field>
+        </record>
+
+        <!-- Approved Personal Leave -->
+        <record id="demo_leave_personal_approved" model="hr.leave">
+            <field name="name">Nghỉ việc riêng - Làm thủ tục</field>
+            <field name="holiday_status_id" ref="demo_leave_type_personal"/>
+            <field name="employee_id" ref="demo_employee_1"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=15)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=15)).strftime('%Y-%m-%d 12:00:00')"/>
+            <field name="number_of_days">0.5</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Cơ quan chính phủ</field>
+        </record>
+
+        <!-- Refused Leave -->
+        <record id="demo_leave_refused" model="hr.leave">
+            <field name="name">Nghỉ phép trong thời gian cao điểm</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_5"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=24)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=20)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=24)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">5</field>
+            <field name="state">refuse</field>
+            <field name="leave_location">Vũng Tàu</field>
+        </record>
+
+        <!-- Unpaid Leave -->
+        <record id="demo_leave_unpaid" model="hr.leave">
+            <field name="name">Nghỉ không lương - Học tập</field>
+            <field name="holiday_status_id" ref="demo_leave_type_unpaid"/>
+            <field name="employee_id" ref="demo_employee_3"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=90)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=104)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=90)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=104)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">15</field>
+            <field name="state">confirm</field>
+            <field name="leave_location">Trường đại học</field>
+        </record>
+
+        <!-- Half Day Leave -->
+        <record id="demo_leave_half_day" model="hr.leave">
+            <field name="name">Nghỉ nửa ngày - Khám bệnh</field>
+            <field name="holiday_status_id" ref="demo_leave_type_personal"/>
+            <field name="employee_id" ref="demo_employee_4"/>
+            <field name="request_date_from" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="request_date_to" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d 13:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">0.5</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Bệnh viện Chợ Rẫy</field>
+        </record>
+
+    </data>
+</odoo>

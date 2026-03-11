@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Cron Job: Cleanup old balance history (optional) -->
+        <record id="ir_cron_cleanup_old_balance_history" model="ir.cron">
+            <field name="name">Leave Management: Cleanup Old Balance History</field>
+            <field name="model_id" ref="model_hr_leave_balance_history"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_cleanup_old_balance_history()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+
+    <!-- Add menu item for Balance History under Time Off -->
+    <menuitem id="menu_hr_leave_balance_history"
+          name="Leave Balance History"
+          parent="hr_holidays.menu_hr_holidays_root"
+          action="hr_leave_balance_history_action"
+          sequence="50"
+          groups="hr_holidays.group_hr_holidays_user"/>
+</odoo>

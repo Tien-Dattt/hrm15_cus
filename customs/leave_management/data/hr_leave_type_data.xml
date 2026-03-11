@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+
+        <!-- Sample Leave Types with extended fields -->
+        <record id="hr_leave_type_annual_extended" model="hr.leave.type">
+            <field name="name">Annual Leave (Extended)</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">15</field>
+            <field name="require_attachment" eval="False"/>
+            <field name="color">4</field>
+        </record>
+
+        <record id="hr_leave_type_sick_extended" model="hr.leave.type">
+            <field name="name">Sick Leave (Extended)</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">30</field>
+            <field name="require_attachment" eval="True"/>
+            <field name="color">1</field>
+        </record>
+
+        <record id="hr_leave_type_unpaid_extended" model="hr.leave.type">
+            <field name="name">Unpaid Leave (Extended)</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">0.0</field>
+            <field name="max_days_per_request">0</field>
+            <field name="require_attachment" eval="False"/>
+            <field name="color">3</field>
+        </record>
+    </data>
+</odoo>

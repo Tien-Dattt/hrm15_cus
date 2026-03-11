@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+
+        <!-- ========================================= -->
+        <!-- LEAVE ALLOCATIONS -->
+        <!-- ========================================= -->
+        
+        <!-- Annual Leave Allocations -->
+        <record id="demo_allocation_annual_emp1" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ phép năm - Nguyễn Văn An</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_1"/>
+            <field name="number_of_days">12</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_annual_emp2" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ phép năm - Trần Thị Bình</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_2"/>
+            <field name="number_of_days">15</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_annual_emp3" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ phép năm - Lê Văn Cường</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_3"/>
+            <field name="number_of_days">18</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_annual_emp4" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ phép năm - Phạm Thị Dung</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_4"/>
+            <field name="number_of_days">15</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_annual_emp5" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ phép năm - Hoàng Văn Em</field>
+            <field name="holiday_status_id" ref="demo_leave_type_annual"/>
+            <field name="employee_id" ref="demo_employee_5"/>
+            <field name="number_of_days">12</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- Sick Leave Allocations -->
+        <record id="demo_allocation_sick_emp1" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ ốm - Nguyễn Văn An</field>
+            <field name="holiday_status_id" ref="demo_leave_type_sick"/>
+            <field name="employee_id" ref="demo_employee_1"/>
+            <field name="number_of_days">30</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_sick_emp2" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ ốm - Trần Thị Bình</field>
+            <field name="holiday_status_id" ref="demo_leave_type_sick"/>
+            <field name="employee_id" ref="demo_employee_2"/>
+            <field name="number_of_days">30</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- Personal Leave Allocations -->
+        <record id="demo_allocation_personal_emp1" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ việc riêng - Nguyễn Văn An</field>
+            <field name="holiday_status_id" ref="demo_leave_type_personal"/>
+            <field name="employee_id" ref="demo_employee_1"/>
+            <field name="number_of_days">5</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_personal_emp2" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ việc riêng - Trần Thị Bình</field>
+            <field name="holiday_status_id" ref="demo_leave_type_personal"/>
+            <field name="employee_id" ref="demo_employee_2"/>
+            <field name="number_of_days">5</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- Maternity Leave Allocation (chỉ cho nhân viên nữ) -->
+        <record id="demo_allocation_maternity_emp2" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ thai sản - Trần Thị Bình</field>
+            <field name="holiday_status_id" ref="demo_leave_type_maternity"/>
+            <field name="employee_id" ref="demo_employee_2"/>
+            <field name="number_of_days">180</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="demo_allocation_maternity_emp4" model="hr.leave.allocation">
+            <field name="name">Phân bổ nghỉ thai sản - Phạm Thị Dung</field>
+            <field name="holiday_status_id" ref="demo_leave_type_maternity"/>
+            <field name="employee_id" ref="demo_employee_4"/>
+            <field name="number_of_days">180</field>
+            <field name="state">validate</field>
+            <field name="date_from" eval="(DateTime.now().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+            <field name="date_to" eval="(DateTime.now().replace(month=12, day=31)).strftime('%Y-%m-%d')"/>
+        </record>
+
+    </data>
+</odoo>

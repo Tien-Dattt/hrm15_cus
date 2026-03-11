@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+
+    <!-- Extend hr.employee form view -->
+    <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            
+    <!-- Add leave statistics in notebook -->
+        <xpath expr="//notebook" position="inside">
+                <page string="Leave Statistics" name="leave_statistics">
+                    <group>
+                        <group string="Current Year">
+        <field name="total_leaves_taken_ytd"/>
+        <field name="total_leaves_remaining"/>
+                        </group>
+                    </group>
+                    <group string="Balance History">
+        <field name="leave_balance_history_ids" nolabel="1">
+                            <tree>
+        <field name="date"/>
+        <field name="leave_type_id"/>
+        <field name="change_type"/>
+        <field name="days_changed"/>
+        <field name="balance_after"/>
+        <field name="description"/>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>

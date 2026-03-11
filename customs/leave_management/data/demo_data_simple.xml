@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+
+        <!-- ========================================= -->
+        <!-- DEPARTMENTS (Sử dụng company mặc định) -->
+        <!-- ========================================= -->
+        
+        <record id="demo_dept_it" model="hr.department">
+            <field name="name">Phòng Công nghệ thông tin</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="demo_dept_hr" model="hr.department">
+            <field name="name">Phòng Nhân sự</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="demo_dept_sales" model="hr.department">
+            <field name="name">Phòng Kinh doanh</field>
+            <field name="color">3</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- JOB POSITIONS -->
+        <!-- ========================================= -->
+        
+        <record id="demo_job_developer" model="hr.job">
+            <field name="name">Lập trình viên</field>
+            <field name="department_id" ref="demo_dept_it"/>
+        </record>
+
+        <record id="demo_job_hr_manager" model="hr.job">
+            <field name="name">Trưởng phòng Nhân sự</field>
+            <field name="department_id" ref="demo_dept_hr"/>
+        </record>
+
+        <record id="demo_job_sales_rep" model="hr.job">
+            <field name="name">Nhân viên Kinh doanh</field>
+            <field name="department_id" ref="demo_dept_sales"/>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- USERS -->
+        <!-- ========================================= -->
+        
+        <!-- Employee User -->
+        <record id="demo_user_employee" model="res.users">
+            <field name="name">Nguyễn Văn An</field>
+            <field name="login">demo.employee</field>
+            <field name="email">employee@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+        </record>
+
+        <!-- HR User -->
+        <record id="demo_user_hr" model="res.users">
+            <field name="name">Trần Thị Bình</field>
+            <field name="login">demo.hr</field>
+            <field name="email">hr@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_user')])]"/>
+        </record>
+
+        <!-- HR Manager -->
+        <record id="demo_user_hr_manager" model="res.users">
+            <field name="name">Lê Văn Cường</field>
+            <field name="login">demo.hrmanager</field>
+            <field name="email">hrmanager@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_manager')])]"/>
+        </record>
+
+        <!-- Manager User -->
+        <record id="demo_user_manager" model="res.users">
+            <field name="name">Phạm Thị Dung</field>
+            <field name="login">demo.manager</field>
+            <field name="email">manager@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_responsible')])]"/>
+        </record>
+
+        <!-- Sales User -->
+        <record id="demo_user_sales" model="res.users">
+            <field name="name">Hoàng Văn Em</field>
+            <field name="login">demo.sales</field>
+            <field name="email">sales@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- EMPLOYEES -->
+        <!-- ========================================= -->
+        
+        <record id="demo_employee_1" model="hr.employee">
+            <field name="name">Nguyễn Văn An</field>
+            <field name="user_id" ref="demo_user_employee"/>
+            <field name="department_id" ref="demo_dept_it"/>
+            <field name="job_id" ref="demo_job_developer"/>
+            <field name="work_email">employee@demo.com</field>
+            <field name="work_phone">+84-90-123-4567</field>
+            <field name="employee_type">employee</field>
+        </record>
+
+        <record id="demo_employee_2" model="hr.employee">
+            <field name="name">Trần Thị Bình</field>
+            <field name="user_id" ref="demo_user_hr"/>
+            <field name="department_id" ref="demo_dept_hr"/>
+            <field name="job_id" ref="demo_job_hr_manager"/>
+            <field name="work_email">hr@demo.com</field>
+            <field name="work_phone">+84-90-123-4568</field>
+            <field name="employee_type">employee</field>
+        </record>
+
+        <record id="demo_employee_3" model="hr.employee">
+            <field name="name">Lê Văn Cường</field>
+            <field name="user_id" ref="demo_user_hr_manager"/>
+            <field name="department_id" ref="demo_dept_hr"/>
+            <field name="job_id" ref="demo_job_hr_manager"/>
+            <field name="work_email">hrmanager@demo.com</field>
+            <field name="work_phone">+84-90-123-4569</field>
+            <field name="employee_type">employee</field>
+        </record>
+
+        <record id="demo_employee_4" model="hr.employee">
+            <field name="name">Phạm Thị Dung</field>
+            <field name="user_id" ref="demo_user_manager"/>
+            <field name="department_id" ref="demo_dept_it"/>
+            <field name="job_id" ref="demo_job_developer"/>
+            <field name="work_email">manager@demo.com</field>
+            <field name="work_phone">+84-90-123-4570</field>
+            <field name="employee_type">employee</field>
+        </record>
+
+        <record id="demo_employee_5" model="hr.employee">
+            <field name="name">Hoàng Văn Em</field>
+            <field name="user_id" ref="demo_user_sales"/>
+            <field name="department_id" ref="demo_dept_sales"/>
+            <field name="job_id" ref="demo_job_sales_rep"/>
+            <field name="work_email">sales@demo.com</field>
+            <field name="work_phone">+84-90-123-4571</field>
+            <field name="employee_type">employee</field>
+        </record>
+
+    </data>
+</odoo>

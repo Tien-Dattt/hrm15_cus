@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data>
+
+        <!-- ========================================= -->
+        <!-- LEAVE TYPES (Chỉ sử dụng fields cơ bản) -->
+        <!-- ========================================= -->
+        
+        <!-- Annual Leave -->
+        <record id="demo_leave_type_annual" model="hr.leave.type">
+            <field name="name">Nghỉ phép năm</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="color">4</field>
+            <!-- Chỉ thêm custom fields nếu chúng tồn tại -->
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">15</field>
+            <field name="require_attachment" eval="False"/>
+        </record>
+
+        <!-- Sick Leave -->
+        <record id="demo_leave_type_sick" model="hr.leave.type">
+            <field name="name">Nghỉ ốm</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="color">1</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">30</field>
+            <field name="require_attachment" eval="True"/>
+        </record>
+
+        <!-- Personal Leave -->
+        <record id="demo_leave_type_personal" model="hr.leave.type">
+            <field name="name">Nghỉ việc riêng</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="color">5</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">50.0</field>
+            <field name="max_days_per_request">10</field>
+            <field name="require_attachment" eval="False"/>
+        </record>
+
+        <!-- Maternity Leave -->
+        <record id="demo_leave_type_maternity" model="hr.leave.type">
+            <field name="name">Nghỉ thai sản</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="color">6</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">180</field>
+            <field name="require_attachment" eval="True"/>
+        </record>
+
+        <!-- Unpaid Leave -->
+        <record id="demo_leave_type_unpaid" model="hr.leave.type">
+            <field name="name">Nghỉ không lương</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="color">3</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">0.0</field>
+            <field name="max_days_per_request">30</field>
+            <field name="require_attachment" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

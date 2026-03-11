@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Test Companies -->
+        <record id="test_company_main" model="res.company">
+            <field name="name">Test Company Ltd</field>
+            <field name="email">info@testcompany.com</field>
+            <field name="phone">+1-555-0123</field>
+        </record>
+
+        <!-- Test Departments -->
+        <record id="test_dept_it" model="hr.department">
+            <field name="name">IT Department</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_dept_hr" model="hr.department">
+            <field name="name">HR Department</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_dept_sales" model="hr.department">
+            <field name="name">Sales Department</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <!-- Test Users -->
+        <record id="test_user_employee" model="res.users">
+            <field name="name">John Employee</field>
+            <field name="login">john.employee</field>
+            <field name="email">john.employee@testcompany.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_user_manager" model="res.users">
+            <field name="name">Jane Manager</field>
+            <field name="login">jane.manager</field>
+            <field name="email">jane.manager@testcompany.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_responsible')])]"/>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_user_hr" model="res.users">
+            <field name="name">Bob HR</field>
+            <field name="login">bob.hr</field>
+            <field name="email">bob.hr@testcompany.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_user')])]"/>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_user_hr_manager" model="res.users">
+            <field name="name">Alice HR Manager</field>
+            <field name="login">alice.hrmanager</field>
+            <field name="email">alice.hrmanager@testcompany.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('hr_holidays.group_hr_holidays_manager')])]"/>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <!-- Test Employees -->
+        <record id="test_employee_john" model="hr.employee">
+            <field name="name">John Employee</field>
+            <field name="user_id" ref="test_user_employee"/>
+            <field name="department_id" ref="test_dept_it"/>
+            <field name="work_email">john.employee@testcompany.com</field>
+            <field name="work_phone">+1-555-0124</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_employee_jane" model="hr.employee">
+            <field name="name">Jane Manager</field>
+            <field name="user_id" ref="test_user_manager"/>
+            <field name="department_id" ref="test_dept_it"/>
+            <field name="work_email">jane.manager@testcompany.com</field>
+            <field name="work_phone">+1-555-0125</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_employee_bob" model="hr.employee">
+            <field name="name">Bob HR</field>
+            <field name="user_id" ref="test_user_hr"/>
+            <field name="department_id" ref="test_dept_hr"/>
+            <field name="work_email">bob.hr@testcompany.com</field>
+            <field name="work_phone">+1-555-0126</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_employee_alice" model="hr.employee">
+            <field name="name">Alice HR Manager</field>
+            <field name="user_id" ref="test_user_hr_manager"/>
+            <field name="department_id" ref="test_dept_hr"/>
+            <field name="work_email">alice.hrmanager@testcompany.com</field>
+            <field name="work_phone">+1-555-0127</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_employee_no_user" model="hr.employee">
+            <field name="name">Test Employee No User</field>
+            <field name="department_id" ref="test_dept_sales"/>
+            <field name="work_email">test.nouser@testcompany.com</field>
+            <field name="work_phone">+1-555-0128</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <!-- Test Leave Types with Extended Features -->
+        <record id="test_leave_type_annual_extended" model="hr.leave.type">
+            <field name="name">Test Annual Leave</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">15</field>
+            <field name="require_attachment" eval="False"/>
+            <field name="color">4</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_leave_type_sick_extended" model="hr.leave.type">
+            <field name="name">Test Sick Leave</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">100.0</field>
+            <field name="max_days_per_request">30</field>
+            <field name="require_attachment" eval="True"/>
+            <field name="color">1</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_leave_type_unpaid" model="hr.leave.type">
+            <field name="name">Test Unpaid Leave</field>
+            <field name="requires_allocation">no</field>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">0.0</field>
+            <field name="max_days_per_request">0</field>
+            <field name="require_attachment" eval="False"/>
+            <field name="color">3</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_leave_type_study" model="hr.leave.type">
+            <field name="name">Test Study Leave</field>
+            <field name="requires_allocation">yes</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="request_unit">day</field>
+            <field name="affects_payroll" eval="True"/>
+            <field name="payroll_percentage">50.0</field>
+            <field name="max_days_per_request">10</field>
+            <field name="require_attachment" eval="True"/>
+            <field name="color">5</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <!-- Test Allocations -->
+        <record id="test_allocation_john_annual" model="hr.leave.allocation">
+            <field name="name">John Annual 2024</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">20</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+            <field name="notes">Standard annual allocation</field>
+        </record>
+
+        <record id="test_allocation_john_bonus" model="hr.leave.allocation">
+            <field name="name">John Bonus 2024</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">5</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">bonus</field>
+            <field name="notes">Performance bonus allocation</field>
+        </record>
+
+        <record id="test_allocation_john_sick" model="hr.leave.allocation">
+            <field name="name">John Sick 2024</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_sick_extended"/>
+            <field name="number_of_days">10</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+            <field name="notes">Annual sick leave allocation</field>
+        </record>
+
+        <record id="test_allocation_jane_annual" model="hr.leave.allocation">
+            <field name="name">Jane Annual 2024</field>
+            <field name="employee_id" ref="test_employee_jane"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">22</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+            <field name="notes">Manager level allocation</field>
+        </record>
+
+        <record id="test_allocation_bob_annual" model="hr.leave.allocation">
+            <field name="name">Bob Annual 2024</field>
+            <field name="employee_id" ref="test_employee_bob"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">25</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+            <field name="notes">HR staff allocation</field>
+        </record>
+
+        <!-- Test Leave Requests for Various Scenarios -->
+        <record id="test_leave_john_draft" model="hr.leave">
+            <field name="name">John's Draft Leave</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=30)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=32)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">3</field>
+            <field name="state">draft</field>
+            <field name="leave_location">Hanoi, Vietnam</field>
+            <field name="use_custom_time" eval="False"/>
+        </record>
+
+        <record id="test_leave_john_confirmed" model="hr.leave">
+            <field name="name">John's Confirmed Leave</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=45)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=49)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">5</field>
+            <field name="state">confirm</field>
+            <field name="leave_location">Ho Chi Minh City, Vietnam</field>
+            <field name="use_custom_time" eval="True"/>
+            <field name="custom_time_from">9.0</field>
+            <field name="custom_time_to">17.0</field>
+        </record>
+
+        <record id="test_leave_jane_approved" model="hr.leave">
+            <field name="name">Jane's Approved Leave</field>
+            <field name="employee_id" ref="test_employee_jane"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=60)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=67)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">7</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Da Nang, Vietnam</field>
+        </record>
+
+        <!-- Test Leave for Overlap Scenario -->
+        <record id="test_leave_overlap" model="hr.leave">
+            <field name="name">Overlap Test Leave</field>
+            <field name="employee_id" ref="test_employee_bob"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from">2024-12-28 08:00:00</field>
+            <field name="date_to">2025-01-05 18:00:00</field>
+            <field name="number_of_days">6</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Nha Trang, Vietnam</field>
+        </record>
+
+        <!-- Test Leave Requiring Attachment -->
+        <record id="test_leave_sick_with_attachment" model="hr.leave">
+            <field name="name">Sick Leave with Medical Certificate</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_sick_extended"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=15)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=17)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">3</field>
+            <field name="state">draft</field>
+            <field name="leave_location">Home</field>
+        </record>
+
+        <!-- Test Unpaid Leave (No Allocation Required) -->
+        <record id="test_leave_unpaid" model="hr.leave">
+            <field name="name">Unpaid Personal Leave</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_unpaid"/>
+            <field name="date_from" eval="(DateTime.now() + timedelta(days=90)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="date_to" eval="(DateTime.now() + timedelta(days=92)).strftime('%Y-%m-%d 18:00:00')"/>
+            <field name="number_of_days">3</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Family Emergency</field>
+        </record>
+
+        <!-- Test Attachments -->
+        <record id="test_attachment_medical" model="ir.attachment">
+            <field name="name">medical_certificate.pdf</field>
+            <field name="type">binary</field>
+            <field name="datas">JVBERi0xLjQKJcOkw7zDtsO8CjIgMCBvYmoKPDwKL0xlbmd0aCAzIDAgUgo+PgpzdHJlYW0KeJzLSM3PyVEozy/KSVEoLU5NLMnMz1FIzs8rSa0FAG6ZCg0KZW5kc3RyZWFtCmVuZG9iago=</field>
+            <field name="res_model">hr.leave</field>
+            <field name="res_id" ref="test_leave_sick_with_attachment"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+
+        <!-- Performance Test Data - Large Dataset -->
+        <!-- Note: In real testing, these would be generated programmatically -->
+        
+        <!-- Additional Employees for Performance Testing -->
+        <record id="test_employee_perf_001" model="hr.employee">
+            <field name="name">Performance Test Employee 001</field>
+            <field name="department_id" ref="test_dept_it"/>
+            <field name="work_email">perf001@testcompany.com</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <record id="test_employee_perf_002" model="hr.employee">
+            <field name="name">Performance Test Employee 002</field>
+            <field name="department_id" ref="test_dept_sales"/>
+            <field name="work_email">perf002@testcompany.com</field>
+            <field name="company_id" ref="test_company_main"/>
+        </record>
+
+        <!-- Allocations for Performance Test -->
+        <record id="test_allocation_perf_001" model="hr.leave.allocation">
+            <field name="name">Perf Test 001 Annual</field>
+            <field name="employee_id" ref="test_employee_perf_001"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">20</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+        </record>
+
+        <record id="test_allocation_perf_002" model="hr.leave.allocation">
+            <field name="name">Perf Test 002 Annual</field>
+            <field name="employee_id" ref="test_employee_perf_002"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="number_of_days">20</field>
+            <field name="state">validate</field>
+            <field name="allocation_reason">annual</field>
+        </record>
+
+        <!-- Historical Leave Requests for Balance History Testing -->
+        <record id="test_leave_historical_001" model="hr.leave">
+            <field name="name">Historical Leave 2023</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from">2023-06-01 08:00:00</field>
+            <field name="date_to">2023-06-05 18:00:00</field>
+            <field name="number_of_days">5</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Historical Location</field>
+        </record>
+
+        <record id="test_leave_historical_002" model="hr.leave">
+            <field name="name">Historical Leave 2022</field>
+            <field name="employee_id" ref="test_employee_john"/>
+            <field name="holiday_status_id" ref="test_leave_type_annual_extended"/>
+            <field name="date_from">2022-08-15 08:00:00</field>
+            <field name="date_to">2022-08-19 18:00:00</field>
+            <field name="number_of_days">5</field>
+            <field name="state">validate</field>
+            <field name="leave_location">Old Historical Location</field>
+        </record>
+
+    </data>
+</odoo>

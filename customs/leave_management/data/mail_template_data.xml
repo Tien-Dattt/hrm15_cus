@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Email Template: Leave Approved -->
+        <record id="email_template_leave_approved" model="mail.template">
+            <field name="name">Leave Approved Notification</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name="subject">Your leave request has been approved - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear {{ object.employee_id.name }},</p>
+    <p>Your leave request has been <strong>approved</strong>.</p>
+    
+    <h3>Leave Details:</h3>
+    <ul>
+        <li><strong>Type:</strong> {{ object.holiday_status_id.name }}</li>
+        <li><strong>From:</strong> {{ object.date_from }}</li>
+        <li><strong>To:</strong> {{ object.date_to }}</li>
+        <li><strong>Duration:</strong> {{ object.number_of_days }} days</li>
+        % if object.leave_location:
+        <li><strong>Location:</strong> {{ object.leave_location }}</li>
+        % endif
+        % if object.name:
+        <li><strong>Description:</strong> {{ object.name }}</li>
+        % endif
+    </ul>
+    
+    <p>Please ensure all necessary arrangements are made before your leave period.</p>
+    
+    <p>Best regards,<br/>
+    HR Department</p>
+</div>
+            </field>
+        </record>
+
+        <!-- Email Template: Leave Refused -->
+        <record id="email_template_leave_refused" model="mail.template">
+            <field name="name">Leave Refused Notification</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name="subject">Your leave request has been refused - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear {{ object.employee_id.name }},</p>
+    <p>We regret to inform you that your leave request has been <strong>refused</strong>.</p>
+    
+    <h3>Leave Details:</h3>
+    <ul>
+        <li><strong>Type:</strong> {{ object.holiday_status_id.name }}</li>
+        <li><strong>From:</strong> {{ object.date_from }}</li>
+        <li><strong>To:</strong> {{ object.date_to }}</li>
+        <li><strong>Duration:</strong> {{ object.number_of_days }} days</li>
+        % if object.name:
+        <li><strong>Description:</strong> {{ object.name }}</li>
+        % endif
+    </ul>
+    
+    <p>Please contact HR if you need clarification on the refusal reason.</p>
+    
+    <p>Best regards,<br/>
+    HR Department</p>
+</div>
+            </field>
+        </record>
+
+        <!-- Email Template: Leave Adjusted -->
+        <record id="email_template_leave_adjusted" model="mail.template">
+            <field name="name">Leave Adjusted Notification</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name="subject">Your leave has been adjusted - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear {{ object.employee_id.name }},</p>
+    <p>Your approved leave has been <strong>adjusted</strong> by HR.</p>
+    
+    <h3>Updated Leave Details:</h3>
+    <ul>
+        <li><strong>Type:</strong> {{ object.holiday_status_id.name }}</li>
+        <li><strong>From:</strong> {{ object.date_from }}</li>
+        <li><strong>To:</strong> {{ object.date_to }}</li>
+        <li><strong>Duration:</strong> {{ object.number_of_days }} days</li>
+        % if object.leave_location:
+        <li><strong>Location:</strong> {{ object.leave_location }}</li>
+        % endif
+        % if object.name:
+        <li><strong>Description:</strong> {{ object.name }}</li>
+        % endif
+    </ul>
+    
+    <p>Please check the leave details and contact HR if you have any questions.</p>
+    
+    <p>Best regards,<br/>
+    HR Department</p>
+</div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

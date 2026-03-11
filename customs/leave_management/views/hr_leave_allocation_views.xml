@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+
+    <!-- Extend hr.leave.allocation form view -->
+    <record id="hr_leave_allocation_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.form.inherit</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form"/>
+        <field name="arch" type="xml">
+            
+    <!-- Add allocation reason -->
+        <xpath expr="//field[@name='holiday_status_id']" position="after">
+        <field name="allocation_reason"/>
+            </xpath>
+            
+    <!-- Add notes -->
+        <xpath expr="//field[@name='name']" position="after">
+        <field name="notes" placeholder="Additional notes about this allocation..."/>
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>
